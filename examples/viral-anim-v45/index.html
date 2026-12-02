@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKID Viral Infotainment Series (V4.5 — 3 Episodes · 16:9 &amp; 9:16)</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --ink: #1e2538;
+      --muted: #5a657d;
+      --accent: #6d4aff;
+      --accent-soft: #ede8ff;
+      --emerald: #22a076;
+      --coral: #e85450;
+      --border: #e5dfd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+    .wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 18px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.15;
+    }
+    .sub {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 900px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .tabs { grid-template-columns: 1fr; }
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .tab-btn.active {
+      border-color: var(--accent);
+      background: #fdfcff;
+      box-shadow: 0 8px 24px rgba(109, 74, 255, 0.13);
+    }
+    .tab-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .tab-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .tab-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .ep-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ep-section.active {
+      display: flex;
+    }
+    .ep-banner {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ep-banner h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.2;
+    }
+    .ep-banner p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(30, 37, 56, 0.06);
+    }
+    .panel-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .panel-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .player-16x9 {
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .player-9x16 {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-width: 370px;
+      margin: 0 auto;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ch-btn {
+      background: #f8f6f1;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ch-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .ch-btn span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      margin-right: 5px;
+      font-weight: 700;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #f8f6f1;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.55;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="tag">SKID Viral Infotainment Series · V4.5 (Pure 2D Animation · Zero UI Chrome)</div>
+      <h1>3 High-Retention Stories Built for Today&rsquo;s UAE Property Debates</h1>
+      <p class="sub">
+        Same warm-paper pure 2D character &amp; whiteboard art style you liked — upgraded with curiosity-gap hooks, scripted music silence drops before every plot twist, seamlessly-looping 9:16 Shorts, and real late-2026 UAE market &amp; registry numbers. Zero UI chrome inside the frames; toggle English Closed Captions (CC) directly inside any player.
+      </p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Choose episode">
+      <button class="tab-btn active" id="tab-ep1" type="button" onclick="selectEp('ep1')">
+        <span class="tab-kicker">Episode 1 · Breaking Market Split</span>
+        <span class="tab-title">Two Different Dubais</span>
+        <span class="tab-meta">1m 57s YouTube · 42s Looping Short</span>
+      </button>
+      <button class="tab-btn" id="tab-ep2" type="button" onclick="selectEp('ep2')">
+        <span class="tab-kicker">Episode 2 · Universal Debate</span>
+        <span class="tab-title">Renting vs. Buying (5-Year Math)</span>
+        <span class="tab-meta">2m 00s YouTube · 42s Looping Short</span>
+      </button>
+      <button class="tab-btn" id="tab-ep3" type="button" onclick="selectEp('ep3')">
+        <span class="tab-kicker">Episode 3 · Brain Psychology</span>
+        <span class="tab-title">The $100K Wine-Bottle Glitch</span>
+        <span class="tab-meta">1m 51s YouTube · 48s Looping Short</span>
+      </button>
+    </nav>
+
+    <!-- EPISODE 1 -->
+    <section class="ep-section active" id="sec-ep1">
+      <div class="ep-banner">
+        <h2>Ep 1: &ldquo;Everyone Says Dubai Is Crashing&hellip; They&rsquo;re Looking at the Wrong Half&rdquo;</h2>
+        <p>
+          Why your feed simultaneously screams &ldquo;Dubai is crashing!&rdquo; and &ldquo;Dubai is booming!&rdquo; — 34,000 new homes landing before New Year&rsquo;s, new rents easing -4% to -7%, off-plan sales down -49% / prices -9.8%, while built ready-home sales jump +18% and Abu Dhabi climbs +13% (81 launches on Dubai Islands vs. 9 launches &amp; 92 resales on Yas Island).
+        </p>
+      </div>
+      <div class="grid">
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Full YouTube Animation (16:9 &middot; 1m 57s)</h3>
+            <p class="panel-desc">1920&times;1080 @ 24fps &middot; Silence-drop plot twist at 0:53 &middot; -14 LUFS felt piano + organic Foley</p>
+          </div>
+          <div class="player-16x9">
+            <video id="yt-ep1" controls playsinline preload="metadata" poster="./ep1_thumb_16x9.png">
+              <source src="./skid_v45_ep1_two_dubais_16x9.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep1_two_dubais_16x9.vtt" />
+            </video>
+          </div>
+          <div class="chapters">
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 0)"><span>0:00</span>Crash vs Boom</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 13.16)"><span>0:13</span>Two Worlds</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 22.72)"><span>0:23</span>34,000 Homes</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 37.40)"><span>0:37</span>-49% Paper Drop</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 53.04)"><span>0:53</span>Plot Twist</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 58.07)"><span>0:58</span>+18% / +13%</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 72.69)"><span>1:13</span>81 vs 9 Islands</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep1', 101.47)"><span>1:41</span>SKID Reveal</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep1_two_dubais_16x9.mp4" download>Download 16:9 MP4</a>
+            <a class="btn btn-secondary" href="./ep1_thumb_16x9.png" target="_blank" rel="noopener">Open Thumbnail</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep1_two_dubais_16x9.srt" download>Download .SRT</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Looping Viral Short (9:16 &middot; 42s)</h3>
+            <p class="panel-desc">1080&times;1920 @ 30fps &middot; Seamless loop bridge back into the opening hook</p>
+          </div>
+          <div class="player-9x16">
+            <video controls loop playsinline preload="metadata" poster="./ep1_cover_9x16.png">
+              <source src="./skid_v45_ep1_two_dubais_9x16.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep1_two_dubais_9x16.vtt" />
+            </video>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep1_two_dubais_9x16.mp4" download>Download 9:16 MP4</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep1_two_dubais_9x16.srt" download>Download .SRT</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EPISODE 2 -->
+    <section class="ep-section" id="sec-ep2">
+      <div class="ep-banner">
+        <h2>Ep 2: &ldquo;Renting vs. Buying in Dubai: The Brutal 5-Year Math&rdquo;</h2>
+        <p>
+          Two friends — Omar and Rami — earn the exact same salary with 400K saved. Omar buys a 1.5M apartment and watches ~7% (105K) burn on Day 1 plus 3% to exit (10% round-trip). Then Year 2 hits with a job abroad — before the live hand-drawn crossover curve reveals <strong>The 4-Year Clock</strong> rule.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Full YouTube Animation (16:9 &middot; 2m 00s)</h3>
+            <p class="panel-desc">1920&times;1080 @ 24fps &middot; Live animated break-even graph at 1:09 &middot; -14 LUFS</p>
+          </div>
+          <div class="player-16x9">
+            <video id="yt-ep2" controls playsinline preload="metadata" poster="./ep2_thumb_16x9.png">
+              <source src="./skid_v45_ep2_rent_vs_buy_16x9.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep2_rent_vs_buy_16x9.vtt" />
+            </video>
+          </div>
+          <div class="chapters">
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 0)"><span>0:00</span>Dinner Debate</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 19.37)"><span>0:19</span>Day-1 10% Burn</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 42.77)"><span>0:43</span>Year 2 Curveball</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 63.47)"><span>1:03</span>Plot Twist</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 69.21)"><span>1:09</span>5-Year Crossover</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 87.32)"><span>1:27</span>4-Year Clock</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep2', 105.30)"><span>1:45</span>SKID Reveal</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep2_rent_vs_buy_16x9.mp4" download>Download 16:9 MP4</a>
+            <a class="btn btn-secondary" href="./ep2_thumb_16x9.png" target="_blank" rel="noopener">Open Thumbnail</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep2_rent_vs_buy_16x9.srt" download>Download .SRT</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Looping Viral Short (9:16 &middot; 42s)</h3>
+            <p class="panel-desc">1080&times;1920 @ 30fps &middot; Fast-cut debate loop designed for high saves &amp; comments</p>
+          </div>
+          <div class="player-9x16">
+            <video controls loop playsinline preload="metadata" poster="./ep2_cover_9x16.png">
+              <source src="./skid_v45_ep2_rent_vs_buy_9x16.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep2_rent_vs_buy_9x16.vtt" />
+            </video>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep2_rent_vs_buy_9x16.mp4" download>Download 9:16 MP4</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep2_rent_vs_buy_9x16.srt" download>Download .SRT</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EPISODE 3 -->
+    <section class="ep-section" id="sec-ep3">
+      <div class="ep-banner">
+        <h2>Ep 3: &ldquo;Why Smart People Pay $100K More for a SMALLER Home (The Wine-Bottle Glitch)&rdquo;</h2>
+        <p>
+          Starts with the famous $10 vs. $90 identical-wine brain-scan experiment, then walks down a single Jebel Ali road with Nadia: a velvet-rope launch at 952K (smaller, +62% above neighbors) vs. a quiet door down the street at 576K (bigger, 8% below 170 neighbor sales — saving 376K / ~$102K), plus the quiet 10/0/90 payment structure (391 resales, 5 rivals).
+        </p>
+      </div>
+      <div class="grid">
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Full YouTube Animation (16:9 &middot; 1m 51s)</h3>
+            <p class="panel-desc">1920&times;1080 @ 24fps &middot; Psychology hook &rarr; real Dubai street proof &middot; -14 LUFS</p>
+          </div>
+          <div class="player-16x9">
+            <video id="yt-ep3" controls playsinline preload="metadata" poster="./ep3_thumb_16x9.png">
+              <source src="./skid_v45_ep3_wine_glitch_16x9.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep3_wine_glitch_16x9.vtt" />
+            </video>
+          </div>
+          <div class="chapters">
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 0)"><span>0:00</span>$10 vs $90 Wine</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 20.78)"><span>0:21</span>Dubai Bridge</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 29.37)"><span>0:29</span>Velvet Rope Street</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 50.11)"><span>0:50</span>Size Plot Twist</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 71.83)"><span>1:12</span>10/0/90 Bridge</button>
+            <button class="ch-btn" type="button" onclick="seekVid('yt-ep3', 94.44)"><span>1:34</span>SKID Reveal</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep3_wine_glitch_16x9.mp4" download>Download 16:9 MP4</a>
+            <a class="btn btn-secondary" href="./ep3_thumb_16x9.png" target="_blank" rel="noopener">Open Thumbnail</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep3_wine_glitch_16x9.srt" download>Download .SRT</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div>
+            <h3 class="panel-title">Looping Viral Short (9:16 &middot; 48s)</h3>
+            <p class="panel-desc">1080&times;1920 @ 30fps &middot; Brain-glitch hook built for instant stop-scroll retention</p>
+          </div>
+          <div class="player-9x16">
+            <video controls loop playsinline preload="metadata" poster="./ep3_cover_9x16.png">
+              <source src="./skid_v45_ep3_wine_glitch_9x16.mp4" type="video/mp4" />
+              <track label="English" kind="subtitles" srclang="en" src="./skid_v45_ep3_wine_glitch_9x16.vtt" />
+            </video>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./skid_v45_ep3_wine_glitch_9x16.mp4" download>Download 9:16 MP4</a>
+            <a class="btn btn-secondary" href="./skid_v45_ep3_wine_glitch_9x16.srt" download>Download .SRT</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="note">
+      Verified sources: Colliers Q3 / Nov 2026 UAE Real Estate Report &middot; REIDIN / Arabian Business Nov 2026 &middot; Dubai Land Department / SKID verified registry records (Dubai Islands, Yas Island, Jebel Ali &amp; Arisha Terraces). Starting prices exclude 2%&ndash;4% government registration fees. Educational only, not financial advice.
+    </p>
+  </main>
+
+  <script>
+    function selectEp(epId) {
+      document.querySelectorAll("video").forEach((v) => v.pause());
+      document.querySelectorAll(".ep-section").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+      const sec = document.getElementById("sec-" + epId);
+      const tab = document.getElementById("tab-" + epId);
+      if (sec) sec.classList.add("active");
+      if (tab) tab.classList.add("active");
+      if (history.replaceState) {
+        history.replaceState(null, "", "#" + epId);
+      }
+    }
+    function seekVid(id, sec) {
+      const v = document.getElementById(id);
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    (function initHash() {
+      const h = (window.location.hash || "").replace("#", "");
+      if (["ep1", "ep2", "ep3"].includes(h)) selectEp(h);
+    })();
+  </script>
+</body>
+</html>
