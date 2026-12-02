@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKID V6 — Viral Editorial Infotainment Pilot (9:16 Shorts)</title>
+  <style>
+    :root {
+      --paper: #f6efe0;
+      --paper-card: #fcf8ef;
+      --ink: #222938;
+      --muted: #5d564b;
+      --terracotta: #ba4228;
+      --sage: #306c46;
+      --ochre: #a66e1c;
+      --border: #dfd5c0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px 64px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 22px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    .sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 920px;
+    }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .spec-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; width: 100%; }
+    }
+    .card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(34, 41, 56, 0.06);
+    }
+    .ep-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .ep-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.22;
+    }
+    .ep-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .player-9x16 {
+      background: #1a1814;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 9 / 16;
+      width: 100%;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #1a1814;
+    }
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .jump-btn {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .jump-btn:hover {
+      border-color: var(--terracotta);
+      background: #fff9ee;
+    }
+    .jump-btn span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--terracotta);
+      margin-right: 4px;
+      font-weight: 700;
+    }
+    .pkg {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+    }
+    .pkg-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+    .pkg p {
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+    .btn-primary:hover { background: var(--terracotta); }
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding-top: 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="kicker">SKID V6 · Viral Editorial Infotainment Pilot (9:16 Shorts)</div>
+      <h1>Warm Gouache &amp; Ink — Rebuilt for 2026 Viral Retention</h1>
+      <p class="sub">
+        Keeps the bespoke Warm Editorial Gouache &amp; Sepia Ink aesthetic (<strong>30 new text-free plates</strong>, zero UI cards/boxes/bars, 8fps cotton paper grain) while overhauling the content engine: <strong>Frame-0 myth-shatter hooks</strong>, <strong>red-ink strikethroughs</strong>, <strong>rolling counters</strong>, <strong>curved ink arrows</strong>, <strong>top-vs-bottom gouache split-screens</strong>, expressive investigative narration (<code>BrianMultilingualNeural</code>), and a <strong>3-act 108 BPM pizzicato/marimba score with full twist drop-out</strong> mastered to <code>-14 LUFS</code>. Toggleable <code>.vtt</code> CC inside every player.
+      </p>
+      <div class="specs">
+        <span class="spec-tag">3 Viral Shorts (52–57s · Under 60s Cap)</span>
+        <span class="spec-tag">30 New Text-Free Gouache Plates</span>
+        <span class="spec-tag">0 Black Frames · -14.0 to -14.2 LUFS</span>
+        <span class="spec-tag">100% Verified DLD / CBUAE / SKID Data</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- EPISODE 1 -->
+      <article class="card">
+        <div class="ep-kicker">Episode 01 · The 2026 Flipper Myth</div>
+        <h2 class="ep-title">Why 92% of Dubai Off-Plan Buyers Are Trapped in the Same Exit</h2>
+        <div class="ep-meta">54.4s · 14 beats (3.9s/beat) · -14.0 LUFS · 0 black</div>
+
+        <div class="player-9x16">
+          <video id="v-e1" controls playsinline preload="metadata" poster="./skid_v6_e1_92-percent-flipper-trap_cover_9x16.png">
+            <source src="./skid_v6_e1_92-percent-flipper-trap_9x16.mp4" type="video/mp4" />
+            <track label="English" kind="subtitles" srclang="en" src="./skid_v6_e1_92-percent-flipper-trap_9x16.vtt" />
+          </video>
+        </div>
+
+        <div class="jumps" aria-label="Jump to viral moment">
+          <button class="jump-btn" type="button" onclick="seek('v-e1', 0)"><span>0:00</span>Hook Slash</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e1', 6.9)"><span>0:07</span>-51% Crash</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e1', 28.5)"><span>0:28</span>Twist Drop</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e1', 41.9)"><span>0:42</span>Split-Screen</button>
+        </div>
+
+        <div class="pkg">
+          <div class="pkg-label">
+            Social Caption
+            <button class="copy-btn" type="button" onclick="copyText(this, 'cap-e1')">Copy</button>
+          </div>
+          <p id="cap-e1">Every Dubai broker says 'flip before handover.' One 2026 registry stat just exposed the exit trap: off-plan resales fell 51%, leaving >92% developer-controlled while 162,500 homes are slated for 2027. Check real resales vs rival launches free at skid.homes.</p>
+          <div class="pkg-label">
+            Pinned Comment (Debate Trigger)
+            <button class="copy-btn" type="button" onclick="copyText(this, 'pin-e1')">Copy</button>
+          </div>
+          <p id="pin-e1">Honest question: would you pick 1) Dubai Islands (81 launches, 0 resales yet) or 2) Studio City (5 launches, 391 real resales)? Drop 1 or 2 and why.</p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="./skid_v6_e1_92-percent-flipper-trap_9x16.mp4" download>Download MP4</a>
+          <a class="btn btn-secondary" href="./skid_v6_e1_92-percent-flipper-trap_9x16.srt" download>.SRT</a>
+          <a class="btn btn-secondary" href="./skid_v6_e1_92-percent-flipper-trap_cover_9x16.png" target="_blank" rel="noopener">Cover</a>
+        </div>
+      </article>
+
+      <!-- EPISODE 2 -->
+      <article class="card">
+        <div class="ep-kicker">Episode 02 · The Handover Time-Bomb</div>
+        <h2 class="ep-title">The Secret 50% Bank Rule That Wrecks &lsquo;10% Down&rsquo; Buyers</h2>
+        <div class="ep-meta">52.5s · 12 beats (4.4s/beat) · -14.0 LUFS · 0 black</div>
+
+        <div class="player-9x16">
+          <video id="v-e2" controls playsinline preload="metadata" poster="./skid_v6_e2_secret-50-percent-bank-rule_cover_9x16.png">
+            <source src="./skid_v6_e2_secret-50-percent-bank-rule_9x16.mp4" type="video/mp4" />
+            <track label="English" kind="subtitles" srclang="en" src="./skid_v6_e2_secret-50-percent-bank-rule_9x16.vtt" />
+          </video>
+        </div>
+
+        <div class="jumps" aria-label="Jump to viral moment">
+          <button class="jump-btn" type="button" onclick="seek('v-e2', 0)"><span>0:00</span>10% Slash</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e2', 11.7)"><span>0:12</span>60% Fees</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e2', 22.5)"><span>0:23</span>CBUAE Stamp</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e2', 44.0)"><span>0:44</span>Emaar vs Aldar</button>
+        </div>
+
+        <div class="pkg">
+          <div class="pkg-label">
+            Social Caption
+            <button class="copy-btn" type="button" onclick="copyText(this, 'cap-e2')">Copy</button>
+          </div>
+          <p id="cap-e2">A '10% down, 90% at handover' Dubai payment plan sounds like a cheat code—until handover day hits CBUAE Article 3 (50% max off-plan LTV on bank valuation). Save this before wiring a dirham, and check real cash splits free at skid.homes.</p>
+          <div class="pkg-label">
+            Pinned Comment (Save &amp; Send Trigger)
+            <button class="copy-btn" type="button" onclick="copyText(this, 'pin-e2')">Copy</button>
+          </div>
+          <p id="pin-e2">Did you know UAE Central Bank law caps off-plan mortgages at 50% LTV on bank valuation? Send this to someone looking at Dubai property right now.</p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="./skid_v6_e2_secret-50-percent-bank-rule_9x16.mp4" download>Download MP4</a>
+          <a class="btn btn-secondary" href="./skid_v6_e2_secret-50-percent-bank-rule_9x16.srt" download>.SRT</a>
+          <a class="btn btn-secondary" href="./skid_v6_e2_secret-50-percent-bank-rule_cover_9x16.png" target="_blank" rel="noopener">Cover</a>
+        </div>
+      </article>
+
+      <!-- EPISODE 3 -->
+      <article class="card">
+        <div class="ep-kicker">Episode 03 · The 3.7x Plot Twist</div>
+        <h2 class="ep-title">What $270K (1M AED) Buys: Dubai vs Abu Dhabi vs Sharjah</h2>
+        <div class="ep-meta">56.9s · 12 beats (4.7s/beat) · -14.2 LUFS · 0 black</div>
+
+        <div class="player-9x16">
+          <video id="v-e3" controls playsinline preload="metadata" poster="./skid_v6_e3_what-1m-buys-3-uae-cities_cover_9x16.png">
+            <source src="./skid_v6_e3_what-1m-buys-3-uae-cities_9x16.mp4" type="video/mp4" />
+            <track label="English" kind="subtitles" srclang="en" src="./skid_v6_e3_what-1m-buys-3-uae-cities_9x16.vtt" />
+          </video>
+        </div>
+
+        <div class="jumps" aria-label="Jump to viral moment">
+          <button class="jump-btn" type="button" onclick="seek('v-e3', 0)"><span>0:00</span>3 Doors Hook</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e3', 14.0)"><span>0:14</span>1 vs 2 Homes</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e3', 34.8)"><span>0:35</span>3.7x Floorplan</button>
+          <button class="jump-btn" type="button" onclick="seek('v-e3', 38.4)"><span>0:38</span>Resale Twist</button>
+        </div>
+
+        <div class="pkg">
+          <div class="pkg-label">
+            Social Caption
+            <button class="copy-btn" type="button" onclick="copyText(this, 'cap-e3')">Copy</button>
+          </div>
+          <p id="cap-e3">Same 1M dirhams (~$270K) across 3 UAE cities: outer Dubai asks +26% to +118% above neighbors, Abu Dhabi Yas Island leaves 250K cash + half the gov fee (2%), and Sharjah Blue Beach gets 3.7x the space—but wait for the resale catch! Compare free at skid.homes.</p>
+          <div class="pkg-label">
+            Pinned Comment (A / B / C Debate)
+            <button class="copy-btn" type="button" onclick="copyText(this, 'pin-e3')">Copy</button>
+          </div>
+          <p id="pin-e3">You have 1,000,000 AED today. Pick one: A) Dubai (280 resales), B) Abu Dhabi (750K + 250K leftover &amp; 2% fee), or C) Sharjah (3.7x beachfront, 42 resales). Comment A, B, or C!</p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="./skid_v6_e3_what-1m-buys-3-uae-cities_9x16.mp4" download>Download MP4</a>
+          <a class="btn btn-secondary" href="./skid_v6_e3_what-1m-buys-3-uae-cities_9x16.srt" download>.SRT</a>
+          <a class="btn btn-secondary" href="./skid_v6_e3_what-1m-buys-3-uae-cities_cover_9x16.png" target="_blank" rel="noopener">Cover</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Verified sources: Dubai Land Department (DLD), CBUAE Mortgage Regulations Art. 3 (50% off-plan LTV cap), Cavendish Maxwell H1 2026 (off-plan resales −51% YoY; 162,500 scheduled 2027 pipeline), and audited SKID registry snapshots. Starting prices exclude 2%–4% registration fees. Educational content only, not financial advice.
+    </footer>
+  </main>
+
+  <script>
+    function seek(id, sec) {
+      const v = document.getElementById(id);
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    function copyText(btn, elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        const prev = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => { btn.innerText = prev; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>
